@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Edoardo Vincenzi — Senior Software Engineer (Frontend / Full Stack)",
-    "description": "Portfolio di Edoardo Vincenzi, Senior Software Engineer specializzato nel frontend con esperienza full stack. React, Next.js, TypeScript, Node.js, NestJS. Oltre 9 anni di esperienza."
+    "title": "Edoardo Vincenzi — Senior Software Engineer (Architettura frontend)",
+    "description": "Portfolio di Edoardo Vincenzi, Senior Software Engineer specializzato in sviluppo e architettura frontend con React, Next.js e TypeScript. Sviluppo software dal 2017."
   },
   "header": {
     "switchLang": "EN"
@@ -9,16 +9,16 @@
   "hero": {
     "subtitle": "Ciao, sono Edoardo",
     "title": "Senior<br></br> Software Engineer.",
-    "tagline": "Frontend e full stack con React, Next.js, TypeScript e Node.js. Oltre 9 anni di esperienza nello sviluppo di applicazioni web ed enterprise, dall'analisi dei requisiti al rilascio, dalle architetture real-time alle integrazioni AI in produzione.",
+    "tagline": "Sviluppo e modernizzo frontend con React, Next.js e TypeScript. Lavoro con chi si occupa di design e backend per portare i prodotti dai requisiti iniziali alla produzione.",
     "availability": "Aperto a nuove opportunità · Full-time, remoto o ibrido",
     "cta": "Scopri di più",
     "ctaContact": "Contattami"
   },
   "about": {
     "sectionTitle": "Chi sono.",
-    "p1": "Sono un Software Engineer con 9 anni di esperienza nello sviluppo di applicazioni web ed enterprise lungo tutto il ciclo di vita del software: dall'analisi dei requisiti e la progettazione della soluzione fino a sviluppo, testing e rilascio. Il frontend è il mio punto di forza, con React, Next.js e TypeScript, ma lavoro con naturalezza anche lato backend, integrando servizi Node.js/NestJS, API REST, PostgreSQL e sistemi legacy C#/.NET.",
-    "p2": "Guidato dalla curiosità e da un forte orientamento al prodotto, perfeziono continuamente le mie competenze e abbraccio nuove tecnologie, dalle architetture real-time alle pipeline basate su AI. Nel corso della mia carriera ho collaborato con aziende di diverse dimensioni, dalle startup alle realtà enterprise, occupandomi dell'architettura dei componenti e della gestione dello stato come delle API, dei database e dei design system.",
-    "p3": "Un grande software è il risultato di solide pratiche ingegneristiche unite a un profondo focus sull'esperienza utente e sulla manutenibilità a lungo termine. Mi trovo a mio agio a lavorare a stretto contatto con clienti e team cross-funzionali, a modernizzare applicazioni esistenti e a prendermi la responsabilità dei progetti end-to-end. Oggi cerco un team in cui portare questa esperienza e continuare a crescere."
+    "p1": "Sviluppo software dal 2017. Mi occupo soprattutto di sviluppo e architettura frontend con React, Next.js e TypeScript, e ho lavorato anche sul backend e nella progettazione UX/UI.",
+    "p2": "Lavoro con designer, sviluppatori e team di prodotto per decidere cosa costruire e portarlo in produzione. Quando un prodotto cresce, mi interessa che l'interfaccia resti veloce e facile da usare e che il codice sia affidabile e semplice da modificare.",
+    "p3": "Cerco un ruolo in cui possa prendermi la responsabilità di un'area di prodotto e migliorarla nel tempo."
   },
   "skills": {
     "sectionTitle": "Competenze.",
@@ -27,7 +27,7 @@
     "categories": {
       "frontend": {
         "title": "Frontend",
-        "items": ["React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "HTML", "CSS"]
+        "items": ["React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "HTML", "CSS", "i18n"]
       },
       "backend": {
         "title": "Backend & Database",
@@ -35,11 +35,11 @@
       },
       "design": {
         "title": "Design",
-        "items": ["Figma", "Penpot", "UI/UX Design", "Design Systems"]
+        "items": ["Figma", "Design UX/UI", "Flussi utente", "Design System", "Accessibilità (WCAG)", "Penpot"]
       },
       "ai": {
-        "title": "AI & Agentic Engineering",
-        "items": ["Vercel AI SDK", "Tool Calling", "Structured Output Evals", "LLM-based OCR", "Prompt Engineering"]
+        "title": "AI e strumenti di sviluppo",
+        "items": ["Claude Code", "OpenAI Codex", "Vercel AI SDK"]
       },
       "mobile": {
         "title": "Mobile",
@@ -47,73 +47,72 @@
       },
       "state": {
         "title": "State Management",
-        "items": ["Redux", "Redux-Saga", "Zustand", "React Query"]
+        "items": ["TanStack Query (React Query)", "Zustand", "Redux", "Redux-Saga"]
       },
       "ui": {
         "title": "UI & Styling",
-        "items": ["Tailwind CSS", "Material UI", "ShadcN UI", "Ant Design", "Styled Components", "Storybook"]
+        "items": ["Tailwind CSS", "shadcn/ui", "Material UI", "Ant Design", "Storybook", "Styled Components"]
       },
       "testing": {
         "title": "Testing",
-        "items": ["Playwright", "Cypress", "Vitest", "Jest", "React Testing Library", "React Native Testing Library", "Maestro"]
+        "items": ["Playwright", "Vitest", "React Testing Library", "Cypress", "Mock Service Worker (MSW)", "Jest", "React Native Testing Library", "Maestro"]
       },
       "tools": {
         "title": "Strumenti & Architettura",
-        "items": ["Turborepo", "Module Federation", "Design Patterns", "Git", "i18n", "NextAuth", "Sentry"]
+        "items": ["Micro frontend", "Module Federation", "Server-Sent Events (SSE)", "Git", "Vercel", "AWS EC2", "Turborepo", "Design Patterns", "NextAuth", "Sentry"]
       }
     }
   },
   "experience": {
     "sectionTitle": "Esperienze.",
     "viewCv": "Vedi CV",
+    "cvTitle": "CV in inglese",
     "downloadCv": "Scarica",
+    "closeCv": "Chiudi il CV",
     "pdfFallback": "Il tuo browser non supporta la visualizzazione PDF integrata.",
     "items": [
       {
-        "period": "Set 2024 — Nov 2026",
-        "role": "Senior Software Engineer & UX/UI Designer",
+        "period": "Set 2024 — a oggi",
+        "role": "Senior Frontend Engineer & UX/UI Designer",
         "company": "Freelance",
-        "description": "Ho sviluppato applicazioni web ed enterprise per aziende di diverse dimensioni, seguendo i progetti end-to-end: dall'analisi dei requisiti all'architettura, fino allo sviluppo frontend e backend e al rilascio. Progetti principali:",
+        "description": "Mi occupo di architettura e sviluppo frontend e di design UX/UI per prodotti web e mobile. Alcuni progetti:",
         "projects": [
-          { "name": "Battlepip", "detail": "App di trading in tempo reale (PWA) con Server-Sent Events e grafici TradingView. Integrazione del frontend con un backend su AWS EC2 e risoluzione di problemi di connettività in produzione, in un team di due persone." },
-          { "name": "Geeks Creations", "detail": "Workflow basato su AI per estrarre dati strutturati da immagini e popolare un CRM, con integrazioni multi-step tra servizi (Vercel AI SDK) e un layer di evaluation per monitorare l'accuratezza dell'estrazione." },
-          { "name": "Toduba", "detail": "Refactoring di una piattaforma Next.js/React per manutenibilità e scalabilità, migliorando la gestione dei dati e introducendo test unit (Vitest, React Testing Library) ed E2E (Playwright)." },
-          { "name": "Red Software", "detail": "Piattaforma gestionale sviluppata da zero (Next.js, TypeScript) con workflow complessi, ruoli e permessi. Integrazione dei servizi REST e collaborazione sulle API NestJS." },
-          { "name": "MeApp", "detail": "Guida dello sviluppo di due applicazioni gestionali interne e di un'app mobile React Native per una startup del riciclo, dai flussi di prodotto all'architettura fino al rilascio." },
-          { "name": "Mom", "detail": "Dai requisiti del cliente ai flussi funzionali e alla UX in Figma, fino a un portale di investimento accessibile (WCAG) con gestione utenti, abbonamenti e simulazioni finanziarie (Next.js, TypeScript)." },
-          { "name": "Crm Dematech Impianti", "detail": "Guida dello sviluppo di un CRM per cantieri, tracking progetti, relazioni clienti e fatturazione: frontend in React, TypeScript, React Query e ShadCN UI, backend in Node.js." }
+          { "name": "Toduba", "detail": "Ho modernizzato 3 applicazioni Next.js e React di una piattaforma di welfare aziendale e buoni pasto con oltre 150.000 utenti attivi. Ho introdotto standard comuni, componenti riutilizzabili e test automatici, con una migrazione in produzione senza interruzioni." },
+          { "name": "Red Software", "detail": "Ho guidato l'architettura frontend di una piattaforma per la gestione dei sinistri auto in un team di 3 sviluppatori, lavorando con Next.js e TypeScript. Ho realizzato flussi per 7 fasi della pratica e 4 profili utente, tra cui prenotazioni, preventivi, verifica dei documenti e mappe interattive. Ho contribuito anche alle API NestJS e alle query sul database." },
+          { "name": "MeApp", "detail": "Ho guidato lo sviluppo di 2 applicazioni gestionali e 1 app mobile per una startup del riciclo, con React, React Native e TypeScript. Ho definito i flussi con il designer e curato l'architettura e l'implementazione frontend." },
+          { "name": "Mom", "detail": "Ho guidato il design UX/UI e lo sviluppo frontend di una piattaforma di investimento. Ho progettato i flussi in Figma e realizzato simulazioni, proiezioni di crescita, abbonamenti e gestione utenti con React, Vite e TypeScript, seguendo i requisiti WCAG." }
         ],
-        "tags": ["React", "Next.js", "TypeScript", "Node.js", "NestJS", "React Native", "Redux", "Redux-Saga", "Tailwind CSS", "ShadcN UI", "Ant Design", "Turborepo", "React Query", "Playwright", "Vitest", "NextAuth", "Leaflet", "Vercel AI SDK", "SSE", "AWS", "Figma"]
+        "tags": ["React", "Next.js", "TypeScript", "React Native", "Vite", "NestJS", "Figma", "WCAG", "Vitest", "React Testing Library", "Playwright"]
       },
       {
         "period": "Ago 2024 — Giu 2025",
         "role": "Senior Frontend Engineer & UX/UI Designer",
         "company": "Primaton",
-        "description": "Sviluppo di applicazioni web enterprise in React e TypeScript, traducendo i requisiti di business in funzionalità di prodotto. Progettazione della UX in Figma, implementazione di un'architettura micro frontend con Module Federation e realizzazione di suite di test unit ed E2E.",
+        "description": "Ho coordinato e affiancato un piccolo team frontend e guidato il design UX/UI e lo sviluppo di nuove applicazioni React e TypeScript. Ho progettato un'architettura a micro frontend per 6 applicazioni e collaborato con DevOps alla migrazione di 5 applicazioni da un monolite con Module Federation. Ho ridotto i tempi di build da circa 6 secondi a meno di 300 ms e introdotto test automatici con Cypress e React Testing Library.",
         "projects": [],
         "tags": ["React", "TypeScript", "Zustand", "Material UI", "Redux", "Tailwind CSS", "Figma", "Module Federation", "Cypress", "React Testing Library"]
       },
       {
         "period": "Giu 2024 — Lug 2024",
-        "role": "Software Engineer & UI Designer",
-        "company": "Freelance, Alma Iura",
-        "description": "Sviluppo da zero di un software gestionale legale con Vue.js e TypeScript, con backend in Node.js. Progettazione dei flussi funzionali e delle interfacce con Figma e Penpot, e copertura di test unit ed E2E.",
+        "role": "Frontend Engineer & UI Designer",
+        "company": "Alma Iura (Freelance)",
+        "description": "Ho sviluppato un gestionale legale con Vue.js e TypeScript, dai requisiti iniziali all'implementazione. Ho definito i flussi utente, progettato e sviluppato il frontend e contribuito ai test automatici.",
         "projects": [],
-        "tags": ["Vue.js", "TypeScript", "Node.js", "Figma", "Penpot", "Cypress", "Vitest"]
+        "tags": ["Vue.js", "TypeScript", "Figma", "Penpot", "Cypress", "Vitest"]
       },
       {
         "period": "Ott 2021 — Ott 2023",
         "role": "Frontend Developer",
         "company": "Archiva Group",
-        "description": "Sviluppo e manutenzione di applicazioni enterprise con React, TypeScript e componenti UI condivisi. Definizione delle linee guida di sviluppo per i collaboratori interni ed esterni e standardizzazione di un design system basato su Material UI per accelerare la delivery.",
+        "description": "Nel team Ricerca e Sviluppo ho realizzato nuovi prodotti, tra cui un sistema di gestione documentale, uno strumento di etichettatura e strumenti per la gestione di utenti e ruoli. Ho definito standard frontend adottati da sviluppatori interni ed esterni e progettato un tema Material UI e una libreria di componenti condivisi. Ho documentato i componenti con Storybook e scritto test automatici con Cypress e React Testing Library.",
         "projects": [],
-        "tags": ["React", "TypeScript", "Redux", "Zustand", "Material UI", "Storybook", "Styled Components", "Tailwind CSS", "i18n"]
+        "tags": ["React", "TypeScript", "Material UI", "Storybook", "Cypress", "React Testing Library"]
       },
       {
         "period": "Gen 2021 — Ott 2021",
         "role": "Software Developer",
         "company": "Enerj",
-        "description": "Sviluppo di funzionalità CRM con JavaScript, jQuery e C#/.NET Framework 4.8, su database PostgreSQL.",
+        "description": "Ho sviluppato funzionalità per un CRM con C#/.NET e JavaScript e gestito database PostgreSQL.",
         "projects": [],
         "tags": ["HTML", "CSS", "JavaScript", "jQuery", "C#", ".NET Framework", "PostgreSQL"]
       },
@@ -121,7 +120,7 @@
         "period": "Giu 2017 — Mar 2019",
         "role": "ICT Developer",
         "company": "Archiva Group",
-        "description": "Sviluppo di applicazioni desktop C# WPF e integrazione di dati da sorgenti legacy (XML, CSV, flat file, EDIFACT) verso tabelle di data warehouse tramite strumenti di mapping ETL.",
+        "description": "Ho sviluppato applicazioni desktop con C# e WPF e flussi aziendali per trasformare dati tra formati e sistemi diversi.",
         "projects": [],
         "tags": ["C#", "WPF", "ETL", "Informatica", "Altova MapForce"]
       }

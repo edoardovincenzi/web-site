@@ -58,12 +58,12 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
             transition={{ duration: 0.25, ease: "easeOut" }}
             role="dialog"
             aria-modal="true"
-            aria-label="Curriculum Vitae"
+            aria-label={t("cvTitle")}
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-card-border px-6 py-4">
               <h3 className="text-lg font-semibold tracking-tight">
-                Curriculum Vitae
+                {t("cvTitle")}
               </h3>
               <div className="flex items-center gap-3">
                 <a
@@ -91,7 +91,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 <button
                   onClick={onClose}
                   className="rounded-lg p-2 text-muted transition-colors hover:bg-card-border hover:text-foreground"
-                  aria-label="Close"
+                  aria-label={t("closeCv")}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

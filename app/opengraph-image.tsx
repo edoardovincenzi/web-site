@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Edoardo Vincenzi — Senior Software Engineer (Frontend / Full Stack)";
+export const alt = "Edoardo Vincenzi — Senior Software Engineer (Frontend Architecture)";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -63,7 +63,7 @@ export default function OgImage() {
             color: "#a1a1aa",
           }}
         >
-          Senior Software Engineer — Frontend / Full Stack
+          Senior Software Engineer — Frontend Architecture
         </span>
         <div
           style={{
