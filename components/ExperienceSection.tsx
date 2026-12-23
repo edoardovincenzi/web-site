@@ -54,8 +54,8 @@ export default function ExperienceSection() {
                 <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-6 py-5 hover:text-highlight lg:grid-cols-12 [&::-webkit-details-marker]:hidden">
                   <h3 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl lg:col-span-5">
                     {job.company}
-                  </h3>
-                  <span className="col-start-1 text-muted lg:col-span-4 lg:col-start-auto">{job.role}</span>
+                  </h3>{" "}
+                  <span className="col-start-1 text-muted lg:col-span-4 lg:col-start-auto">{job.role}</span>{" "}
                   <span className="col-start-1 text-muted lg:col-span-2 lg:col-start-auto">{job.period}</span>
                   <svg
                     aria-hidden="true"

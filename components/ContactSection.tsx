@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import CopyButton from "@/components/CopyButton";
 
-const EMAIL = "edoardo.vincenzi95@gmail.com";
+export const EMAIL = "edoardo.vincenzi95@gmail.com";
 
 export default function ContactSection() {
   const t = useTranslations("contact");
@@ -32,8 +32,11 @@ export default function ContactSection() {
             GitHub
           </a>
         </div>
-        <footer className="col-span-12 mt-16">
-          &copy; {new Date().getFullYear()} Edoardo Vincenzi
+        <footer className="col-span-12 mt-16 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <span>&copy; {new Date().getFullYear()} Edoardo Vincenzi</span>
+          <a href="/llms.txt" hrefLang="en" className="link py-3">
+            {t("fullProfile")}
+          </a>
         </footer>
       </div>
     </section>

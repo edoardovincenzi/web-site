@@ -17,7 +17,7 @@
   "hero": {
     "title": "Senior Software Engineer",
     "tagline": "I build and modernize frontends with React, Next.js and TypeScript, working with design and backend teams to take products from initial requirements to production.",
-    "availability": "Open to full-time roles, remote or hybrid.",
+    "availability": "Based in Verona, Italy. Open to full-time roles, remote or hybrid.",
     "cta": "Email me",
     "cv": "Read my CV (PDF)",
     "cvHref": "/Edoardo%20Vincenzi%20CV.pdf"
@@ -209,7 +209,8 @@
   },
   "contact": {
     "title": "Looking for someone to join your team?",
-    "description": "If you have an open role or just want to have a chat, drop me a line. I'll be happy to get back to you."
+    "description": "If you have an open role or just want to have a chat, drop me a line. I'll be happy to get back to you.",
+    "fullProfile": "Full profile as plain text"
   },
   "ui": {
     "language": "Language",
@@ -252,6 +253,6 @@
     "garmentSend": "Send a garment",
     "garmentReady": "{count, plural, =10 {Batch complete, ready for pickup} one {# garment ready for pickup} other {# garments ready for pickup}}",
     "skillsAlso": "Together with {skills}.",
-    "skillsRest": "+{count} you won't need here"
+    "skillsRest": "{count} more skills"
   }
 }

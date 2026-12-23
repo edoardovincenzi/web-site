@@ -39,6 +39,7 @@ app/
   opengraph-image.tsx # Dynamic OG image for social sharing
   robots.ts           # Robots.txt config
   sitemap.ts          # Sitemap config
+  llms.txt/route.ts   # The whole profile as English Markdown for agents, built from en.json
 
 components/           # All UI components
   Header.tsx          # Sticky nav: skip link, section links, language switcher
@@ -122,6 +123,7 @@ public/               # Static assets: CV PDFs (EN, IT), favicons, webmanifest
 
 - Dynamic metadata generated in `layout.tsx` using `generateMetadata`.
 - JSON-LD structured data (ProfilePage schema) in `page.tsx`.
+- `/llms.txt` gives agents the full profile in English; it is linked from the footer and follows `en.json` by itself.
 - Dynamic OG image and favicon generators in `app/`.
 - Sitemap and robots.txt configured as Next.js route handlers.
 

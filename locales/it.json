@@ -17,7 +17,7 @@
   "hero": {
     "title": "Senior Software Engineer",
     "tagline": "Sviluppo e modernizzo frontend con React, Next.js e TypeScript. Lavoro con chi si occupa di design e backend per portare i prodotti dai requisiti iniziali alla produzione.",
-    "availability": "Aperto a ruoli full-time, in remoto o ibridi.",
+    "availability": "Di base a Verona. Aperto a ruoli full-time, in remoto o ibridi.",
     "cta": "Scrivimi",
     "cv": "Leggi il CV (PDF)",
     "cvHref": "/Edoardo%20Vincenzi%20CV%20IT.pdf"
@@ -209,7 +209,8 @@
   },
   "contact": {
     "title": "Cerchi qualcuno per il tuo team?",
-    "description": "Se hai una posizione aperta o vuoi semplicemente fare due chiacchiere, scrivimi: ti rispondo volentieri."
+    "description": "Se hai una posizione aperta o vuoi semplicemente fare due chiacchiere, scrivimi: ti rispondo volentieri.",
+    "fullProfile": "Profilo completo in inglese, solo testo"
   },
   "ui": {
     "language": "Lingua",
@@ -252,6 +253,6 @@
     "garmentSend": "Invia un capo",
     "garmentReady": "{count, plural, =10 {Lotto completo, pronto per il ritiro} one {# capo pronto per il ritiro} other {# capi pronti per il ritiro}}",
     "skillsAlso": "Insieme a {skills}.",
-    "skillsRest": "+{count} che qui non servono"
+    "skillsRest": "Altre {count} competenze"
   }
 }

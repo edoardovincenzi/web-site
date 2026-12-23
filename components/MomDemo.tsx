@@ -48,7 +48,7 @@ export default function MomDemo() {
         <p className="col-span-12">
           <output className="block text-[clamp(4.5rem,21vw,21rem)] font-extrabold leading-[0.85] tabular-nums [font-stretch:75%]">
             {euro(futureValue(monthly, MIDDLE_RATE, months))}
-          </output>
+          </output>{" "}
           <span className="mt-4 block text-lg sm:text-xl">
             {t("outcome")}. {t("paid")}: {euro(monthly * months)}.
           </span>

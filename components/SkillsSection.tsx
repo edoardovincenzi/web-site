@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import SkillPicker from "@/components/SkillPicker";
 
 /** Every skill. Names that need translating are keys of `skills.names`. */
-const SKILLS = [
+export const SKILLS = [
   "React", "TypeScript", "Next.js", "JavaScript", "microfrontends", "Monorepo", "Node.js",
   "accessibility", "Module Federation", "NestJS", "PostgreSQL", "React Native",
   "Figma", "Tailwind CSS", "TanStack Query", "Server-Sent Events", "Storybook", "Playwright",

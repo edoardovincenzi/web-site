@@ -28,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t('description'),
     alternates: {
       canonical: '/',
+      types: { 'text/plain': '/llms.txt' },
     },
     openGraph: {
       title: t('title'),
