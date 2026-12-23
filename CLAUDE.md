@@ -62,6 +62,7 @@ components/           # All UI components
   SkillPicker.tsx     # "What do you need?": four skills large, the rest folded (client)
   EducationSection.tsx# Education and courses
   ContactSection.tsx  # Email, social links, footer
+  BackToTop.tsx       # Link back to the top, bottom right after two screens, CSS only
   CopyButton.tsx      # Copies the email address (client)
 
 lib/
