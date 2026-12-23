@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/prefersReducedMotion";
 
 const STAGES = 7;
 const STAGE_TIME = 1800; // ms on each stage while playing
@@ -37,7 +38,7 @@ export default function RedDemo() {
         setVisible(entry.isIntersecting);
         if (started.current || entry.intersectionRatio < 0.5) return;
         started.current = true;
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+        if (!prefersReducedMotion()) setPlaying(true);
       },
       { threshold: [0, 0.5] },
     );
@@ -49,8 +50,9 @@ export default function RedDemo() {
   useEffect(() => {
     if (!playing || !visible) return;
     const timer = setTimeout(() => {
-      setStage(stage + 1);
-      if (stage + 1 === STAGES) setPlaying(false);
+      const next = stage + 1;
+      setStage(next);
+      if (next === STAGES) setPlaying(false);
     }, STAGE_TIME);
     return () => clearTimeout(timer);
   }, [playing, visible, stage]);

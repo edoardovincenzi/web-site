@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { AUTOPLAY, type Feed, type FeedAction, feedReducer, initialFeed, priceAt, WINDOW } from "@/lib/feed";
+import { prefersReducedMotion } from "@/lib/prefersReducedMotion";
 
 const TICK = 110; // ms between two prices
 const HEAD = 0.94; // where the latest price sits, as a share of the width
@@ -123,6 +124,10 @@ export default function TradingDemo() {
     dispatch(action);
   }
 
+  function toggle() {
+    act(running ? "stop" : "start");
+  }
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -139,7 +144,7 @@ export default function TradingDemo() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const autoplay = auto && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const autoplay = auto && !prefersReducedMotion();
     const observer = new IntersectionObserver(
       ([entry]) => {
         // Out of sight, the prices stop.
@@ -190,7 +195,7 @@ export default function TradingDemo() {
     <div>
       <div
         aria-hidden="true"
-        onClick={() => act(running ? "stop" : "start")}
+        onClick={toggle}
         className="relative h-[46svh] min-h-72 cursor-pointer"
       >
         {status !== "online" && (
@@ -203,7 +208,7 @@ export default function TradingDemo() {
 
       <div className="page-grid mt-8 gap-y-5">
         <div className="col-span-12 grid gap-3 sm:flex sm:flex-wrap sm:content-start lg:col-span-7">
-          <button type="button" className="demo-button" onClick={() => act(running ? "stop" : "start")}>
+          <button type="button" className="demo-button" onClick={toggle}>
             {t(running ? "feedStop" : "feedStart")}
           </button>
           <button
@@ -219,7 +224,9 @@ export default function TradingDemo() {
           </button>
         </div>
         <div className="col-span-12 lg:col-span-5">
-          <p role="status" aria-live={auto ? "off" : "polite"} className="min-h-[3em] xl:min-h-0">{message}</p>
+          <p role="status" aria-live={auto ? "off" : "polite"} className="min-h-[3em] xl:min-h-0">
+            {message}
+          </p>
           <p className="text-muted">{t("feedNote")}</p>
         </div>
       </div>

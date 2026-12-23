@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/prefersReducedMotion";
 
 const SHIRT = "M-9-22 L-30-12 -38 8 -24 14 -20 6V32H20V6L24 14 38 8 30-12 9-22C6-13-6-13-9-22Z";
 const SLOTS = 10; // garments per back office
@@ -19,8 +20,6 @@ const ARRIVALS = slot(0, ARRIVAL_SLOT);
 
 type Place = typeof PHONE;
 const css = ({ x, y, scale }: Place) => `translate(${x}px, ${y}px) scale(${scale})`;
-
-const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** A garment sent from the app is received by one back office, then waits for pickup in the other. */
 export default function MeappDemo() {

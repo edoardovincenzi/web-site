@@ -3,7 +3,7 @@
 ## Project Overview
 
 Personal portfolio website for Edoardo Vincenzi (Senior Software Engineer — Frontend / Full Stack).
-Single-page application with anchor-based navigation, bilingual support (Italian/English), and heavy use of scroll-driven animations.
+Single-page application with anchor-based navigation, bilingual support (Italian/English), and a hero name that docks into the navbar on scroll.
 
 **Live site:** https://www.edoardovincenzi.com
 
@@ -13,7 +13,7 @@ Single-page application with anchor-based navigation, bilingual support (Italian
 - **Language:** TypeScript 5 (strict mode)
 - **UI:** React 19
 - **Styling:** Tailwind CSS 4 (utility-first, dark theme only)
-- **Animations:** Motion (modern Framer Motion) — `motion.div`, `useScroll`, `useTransform`
+- **Animations:** CSS and native browser APIs, no library
 - **i18n:** next-intl 4 — cookie-based locale (`"it"` default, `"en"` alternate)
 - **Package Manager:** pnpm
 
@@ -66,6 +66,7 @@ components/           # All UI components
 lib/
   feed.ts             # Reducer and autoplay script of the trading demo
   useCurrentSection.ts # Which section is being read, for the navbar, mobile menu and freelance bar
+  prefersReducedMotion.ts # The visitor's motion setting, for the demos and DockingName
   feed.test.mjs       # Its check: `node lib/feed.test.mjs`
 
 assets/               # Static font used by opengraph-image.tsx
@@ -106,7 +107,7 @@ public/               # Static assets: CV PDFs (EN, IT), favicons, webmanifest
 
 ### Animations
 
-- Uses the `motion` package (not `framer-motion` — the import path is `"motion/react"`); render `m.*` from `"motion/react-m"` inside `LazyMotion`, never `motion.*`, to keep the bundle small.
+- No animation library. Never move an element from a scroll listener: phones scroll apart from JavaScript, so it lags. Let `position: sticky` do the moving (see `DockingName.tsx`). Safari 26 gets the ranges of CSS scroll timelines wrong.
 - Motion is limited to the hero name docking into the navbar, the trading and claim demos playing once when they appear (they stop by themselves or at the first click), one garment sent when the MeApp demo appears, and animations the visitor starts.
 
 ### Internationalization
