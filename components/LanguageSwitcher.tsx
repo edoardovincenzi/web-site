@@ -1,18 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const LANGUAGES = [
-  { code: "it", label: "IT" },
-  { code: "en", label: "EN" },
+  { code: "it", label: "IT", name: "Italiano" },
+  { code: "en", label: "EN", name: "English" },
 ] as const;
 
 function setLocaleCookie(code: string) {
-  document.cookie = `locale=${code};path=/;max-age=31536000`;
+  document.cookie = `locale=${code};path=/;max-age=31536000;samesite=lax`;
 }
 
 export default function LanguageSwitcher() {
+  const t = useTranslations("ui");
   const locale = useLocale();
   const router = useRouter();
 
@@ -23,17 +24,19 @@ export default function LanguageSwitcher() {
   }
 
   return (
-    <div role="group" aria-label="Language" className="flex items-center rounded-full border border-card-border bg-card-bg p-0.5">
-      {LANGUAGES.map(({ code, label }) => (
+    <div role="group" aria-label={t("language")} className="-mr-3 flex">
+      {LANGUAGES.map(({ code, label, name }) => (
         <button
           type="button"
           key={code}
+          lang={code}
           onClick={() => switchTo(code)}
-          aria-current={locale === code ? "true" : undefined}
-          className={`relative rounded-full px-3 py-1 text-xs font-semibold tracking-wide transition-all duration-200 ${
+          aria-pressed={locale === code}
+          aria-label={`${label}, ${name}`}
+          className={`cursor-pointer px-3 py-2 ${
             locale === code
-              ? "bg-indigo-700 text-white shadow-sm"
-              : "text-foreground/80 hover:text-foreground"
+              ? "font-semibold underline decoration-2 underline-offset-8"
+              : "text-muted hover:text-foreground"
           }`}
         >
           {label}

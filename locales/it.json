@@ -4,194 +4,254 @@
     "description": "Portfolio di Edoardo Vincenzi, Senior Software Engineer specializzato in sviluppo e architettura frontend con React, Next.js e TypeScript. Sviluppo software dal 2017."
   },
   "header": {
-    "switchLang": "EN"
+    "skip": "Vai al contenuto",
+    "nav": "Navigazione principale",
+    "menu": "Menu",
+    "close": "Chiudi",
+    "experience": "Esperienze",
+    "about": "Chi sono",
+    "skills": "Competenze",
+    "education": "Formazione",
+    "contact": "Contatti"
   },
   "hero": {
-    "subtitle": "Ciao, sono Edoardo",
-    "title": "Senior<br></br> Software Engineer.",
+    "title": "Senior Software Engineer",
     "tagline": "Sviluppo e modernizzo frontend con React, Next.js e TypeScript. Lavoro con chi si occupa di design e backend per portare i prodotti dai requisiti iniziali alla produzione.",
-    "availability": "Aperto a nuove opportunità · Full-time, remoto o ibrido",
-    "cta": "Scopri di più",
-    "ctaContact": "Contattami"
+    "availability": "Aperto a ruoli full-time, in remoto o ibridi.",
+    "cta": "Scrivimi",
+    "cv": "Leggi il CV (PDF)",
+    "cvHref": "/Edoardo%20Vincenzi%20CV%20IT.pdf"
   },
-  "about": {
-    "sectionTitle": "Chi sono.",
-    "p1": "Sviluppo software dal 2017. Mi occupo soprattutto di sviluppo e architettura frontend con React, Next.js e TypeScript, e ho lavorato anche sul backend e nella progettazione UX/UI.",
-    "p2": "Lavoro con designer, sviluppatori e team di prodotto per decidere cosa costruire e portarlo in produzione. Quando un prodotto cresce, mi interessa che l'interfaccia resti veloce e facile da usare e che il codice sia affidabile e semplice da modificare.",
-    "p3": "Cerco un ruolo in cui possa prendermi la responsabilità di un'area di prodotto e migliorarla nel tempo."
-  },
-  "skills": {
-    "sectionTitle": "Competenze.",
-    "scrollLeft": "Scorri a sinistra",
-    "scrollRight": "Scorri a destra",
-    "categories": {
-      "frontend": {
-        "title": "Frontend",
-        "items": ["React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "HTML", "CSS", "i18n"]
+  "projects": {
+    "intro": "Cinque progetti, e ognuno si può provare qui.",
+    "index": "Progetti da freelance",
+    "items": {
+      "toduba": {
+        "name": "Toduba",
+        "short": "Toduba",
+        "kind": "Welfare aziendale e buoni pasto",
+        "points": [
+          "Tre applicazioni React e Next.js per una piattaforma con oltre 150.000 utenti attivi. Ho condotto il refactoring e le ho riunite in un monorepo, con la stessa architettura e con logiche e componenti condivisi.",
+          "Test unitari, di integrazione ed end-to-end hanno coperto il passaggio: la migrazione è andata in produzione senza interrompere il servizio."
+        ]
       },
-      "backend": {
-        "title": "Backend & Database",
-        "items": ["Node.js", "NestJS", "REST API", "PostgreSQL", "SQL", "Prisma", "Data mapping / ETL", "C# / .NET (legacy)"]
+      "trading": {
+        "name": "Simulatore di trading in tempo reale",
+        "short": "Trading",
+        "kind": "",
+        "points": [
+          "Ero l'unico sviluppatore frontend. Ho costruito la web app e ottimizzato i grafici, che si aggiornano mentre i prezzi cambiano.",
+          "La parte difficile è quando la connessione cade: retry e verifiche via API recuperano gli eventi SSE persi, riconciliano con lo storico gli ordini rimasti senza conferma e ripristinano la partita."
+        ]
       },
-      "design": {
-        "title": "Design",
-        "items": ["Figma", "Design UX/UI", "Flussi utente", "Design System", "Accessibilità (WCAG)", "Penpot"]
+      "red": {
+        "name": "Red Software",
+        "short": "Red Software",
+        "kind": "Gestione dei sinistri auto",
+        "points": [
+          "Un portale per una rete nazionale di centri di assistenza. Segue il sinistro in 7 fasi, tra cui perizie, preventivi e riparazioni, con flussi diversi per 4 profili utente.",
+          "Ho definito l'architettura frontend e guidato lo sviluppo in Next.js e TypeScript, in un team di tre persone. Ho contribuito anche alle API NestJS e alle query."
+        ]
       },
-      "ai": {
-        "title": "AI e strumenti di sviluppo",
-        "items": ["Claude Code", "OpenAI Codex", "Vercel AI SDK"]
+      "meapp": {
+        "name": "MeApp",
+        "short": "MeApp",
+        "kind": "Raccolta e riciclo di indumenti",
+        "points": [
+          "Due back office in React seguono i capi nei centri di raccolta, dalla consegna al ritiro. Ne ho definito l'architettura e guidato lo sviluppo.",
+          "Ho sviluppato anche l'app mobile in React Native e semplificato i percorsi degli utenti insieme al designer."
+        ]
       },
-      "mobile": {
-        "title": "Mobile",
-        "items": ["React Native", "Expo", "NativeWind", "Supabase", "EAS"]
-      },
-      "state": {
-        "title": "State Management",
-        "items": ["TanStack Query (React Query)", "Zustand", "Redux", "Redux-Saga"]
-      },
-      "ui": {
-        "title": "UI & Styling",
-        "items": ["Tailwind CSS", "shadcn/ui", "Material UI", "Ant Design", "Storybook", "Styled Components"]
-      },
-      "testing": {
-        "title": "Testing",
-        "items": ["Playwright", "Vitest", "React Testing Library", "Cypress", "Mock Service Worker (MSW)", "Jest", "React Native Testing Library", "Maestro"]
-      },
-      "tools": {
-        "title": "Strumenti & Architettura",
-        "items": ["Micro frontend", "Module Federation", "Server-Sent Events (SSE)", "Git", "Vercel", "AWS EC2", "Turborepo", "Design Patterns", "NextAuth", "Sentry"]
+      "mom": {
+        "name": "Mom",
+        "short": "Mom",
+        "kind": "Pianificazione finanziaria",
+        "points": [
+          "Ho progettato in Figma e sviluppato in React le interfacce per simulare un investimento, leggere le proiezioni e sottoscrivere un piano, seguendo le linee guida WCAG.",
+          "Con il team business ho ridisegnato i flussi di utenti e back office, accorpando i passaggi superflui."
+        ]
       }
     }
   },
+  "about": {
+    "sectionTitle": "Chi sono",
+    "p1": "Molti dei lavori qui sopra sono partiti da un frontend cresciuto troppo: tre applicazioni che risolvevano le stesse cose in modi diversi, un monolite da dividere in sei, una build da sei secondi.",
+    "p2": "Il mio lavoro è rimettere ordine senza fermare chi quel prodotto lo usa. Ho lavorato anche su backend e UX/UI, quindi posso parlarne con chi scrive le API e con chi disegna le schermate.",
+    "p3": "Cerco un ruolo in cui contribuire alle scelte tecniche e seguire il prodotto dai requisiti al rilascio."
+  },
+  "skills": {
+    "sectionTitle": "Competenze",
+    "question": "Cosa ti serve?",
+    "note": "Sono esempi, un punto di partenza. Ogni applicazione è diversa: prima la guardo, poi decido con te cosa usare e cosa no.",
+    "needs": {
+      "rebuild": "Rifare un frontend",
+      "fullStack": "Un prodotto full stack",
+      "mobile": "Un'app mobile",
+      "realTime": "Dati in tempo reale",
+      "designSystem": "Un design system",
+      "ai": "Una funzione con l'AI"
+    },
+    "names": {
+      "microfrontends": "Microfrontend",
+      "accessibility": "Accessibilità WCAG",
+      "userFlows": "Flussi utente",
+      "roles": "Ruoli e permessi"
+    },
+    "languages": "Parlo italiano (madrelingua), inglese (C1 certificato) e francese (B1)."
+  },
   "experience": {
-    "sectionTitle": "Esperienze.",
-    "viewCv": "Vedi CV",
-    "cvTitle": "CV in inglese",
-    "downloadCv": "Scarica",
-    "closeCv": "Chiudi il CV",
-    "pdfFallback": "Il tuo browser non supporta la visualizzazione PDF integrata.",
+    "sectionTitle": "Esperienze",
     "items": [
       {
-        "period": "Set 2024 — a oggi",
+        "period": "Set 2024 – oggi",
         "role": "Senior Frontend Engineer & UX/UI Designer",
         "company": "Freelance",
-        "description": "Mi occupo di architettura e sviluppo frontend e di design UX/UI per prodotti web e mobile. Alcuni progetti:",
-        "projects": [
-          { "name": "Toduba", "detail": "Ho modernizzato 3 applicazioni Next.js e React di una piattaforma di welfare aziendale e buoni pasto con oltre 150.000 utenti attivi. Ho introdotto standard comuni, componenti riutilizzabili e test automatici, con una migrazione in produzione senza interruzioni." },
-          { "name": "Red Software", "detail": "Ho guidato l'architettura frontend di una piattaforma per la gestione dei sinistri auto in un team di 3 sviluppatori, lavorando con Next.js e TypeScript. Ho realizzato flussi per 7 fasi della pratica e 4 profili utente, tra cui prenotazioni, preventivi, verifica dei documenti e mappe interattive. Ho contribuito anche alle API NestJS e alle query sul database." },
-          { "name": "MeApp", "detail": "Ho guidato lo sviluppo di 2 applicazioni gestionali e 1 app mobile per una startup del riciclo, con React, React Native e TypeScript. Ho definito i flussi con il designer e curato l'architettura e l'implementazione frontend." },
-          { "name": "Mom", "detail": "Ho guidato il design UX/UI e lo sviluppo frontend di una piattaforma di investimento. Ho progettato i flussi in Figma e realizzato simulazioni, proiezioni di crescita, abbonamenti e gestione utenti con React, Vite e TypeScript, seguendo i requisiti WCAG." }
-        ],
-        "tags": ["React", "Next.js", "TypeScript", "React Native", "Vite", "NestJS", "Figma", "WCAG", "Vitest", "React Testing Library", "Playwright"]
+        "points": []
       },
       {
-        "period": "Ago 2024 — Giu 2025",
+        "period": "Ago 2024 – Giu 2025",
         "role": "Senior Frontend Engineer & UX/UI Designer",
         "company": "Primaton",
-        "description": "Ho coordinato e affiancato un piccolo team frontend e guidato il design UX/UI e lo sviluppo di nuove applicazioni React e TypeScript. Ho progettato un'architettura a micro frontend per 6 applicazioni e collaborato con DevOps alla migrazione di 5 applicazioni da un monolite con Module Federation. Ho ridotto i tempi di build da circa 6 secondi a meno di 300 ms e introdotto test automatici con Cypress e React Testing Library.",
-        "projects": [],
-        "tags": ["React", "TypeScript", "Zustand", "Material UI", "Redux", "Tailwind CSS", "Figma", "Module Federation", "Cypress", "React Testing Library"]
+        "points": [
+          "Ho progettato un'architettura a microfrontend e collaborato con il team DevOps per migrare tutte e 6 le applicazioni dal monolite con Module Federation.",
+          "Ho curato la gestione dello stato delle sei applicazioni e ottimizzato le prestazioni del frontend.",
+          "Ho ridotto i tempi di build da circa 6 secondi a meno di 300 millisecondi (circa il 95% in meno).",
+          "Ho coordinato un team frontend, svolgendo attività di mentoring e supporto tecnico. Ho curato la progettazione UX/UI e introdotto test automatici con Cypress e React Testing Library."
+        ]
       },
       {
-        "period": "Giu 2024 — Lug 2024",
-        "role": "Frontend Engineer & UI Designer",
+        "period": "Giu 2024 – Lug 2024",
+        "role": "Software Engineer & UX/UI Designer",
         "company": "Alma Iura (Freelance)",
-        "description": "Ho sviluppato un gestionale legale con Vue.js e TypeScript, dai requisiti iniziali all'implementazione. Ho definito i flussi utente, progettato e sviluppato il frontend e contribuito ai test automatici.",
-        "projects": [],
-        "tags": ["Vue.js", "TypeScript", "Figma", "Penpot", "Cypress", "Vitest"]
+        "points": [
+          "Ho contribuito allo sviluppo full stack di un gestionale per il settore legale, dalla raccolta dei requisiti alla progettazione UX/UI e all'implementazione delle funzionalità.",
+          "Ho sviluppato il frontend con Vue.js e TypeScript e implementato la logica di business. Ho contribuito alla progettazione e allo sviluppo delle API con Node.js ed Express."
+        ]
       },
       {
-        "period": "Ott 2021 — Ott 2023",
+        "period": "Ott 2021 – Ott 2023",
         "role": "Frontend Developer",
         "company": "Archiva Group",
-        "description": "Nel team Ricerca e Sviluppo ho realizzato nuovi prodotti, tra cui un sistema di gestione documentale, uno strumento di etichettatura e strumenti per la gestione di utenti e ruoli. Ho definito standard frontend adottati da sviluppatori interni ed esterni e progettato un tema Material UI e una libreria di componenti condivisi. Ho documentato i componenti con Storybook e scritto test automatici con Cypress e React Testing Library.",
-        "projects": [],
-        "tags": ["React", "TypeScript", "Material UI", "Storybook", "Cypress", "React Testing Library"]
+        "points": [
+          "Nel team Ricerca e Sviluppo ho realizzato con React e TypeScript un sistema di gestione documentale, uno strumento di etichettatura e un pannello per la gestione di utenti e ruoli.",
+          "Ho definito gli standard di sviluppo frontend adottati sia dal team interno sia dai collaboratori esterni.",
+          "Ho creato un tema Material UI e una libreria di componenti documentata in Storybook. Il riuso di entrambi ha permesso ai team di sviluppare interfacce coerenti tra prodotti diversi.",
+          "Ho scritto test automatici con Cypress e React Testing Library."
+        ]
       },
       {
-        "period": "Gen 2021 — Ott 2021",
+        "period": "Gen 2021 – Ott 2021",
         "role": "Software Developer",
         "company": "Enerj",
-        "description": "Ho sviluppato funzionalità per un CRM con C#/.NET e JavaScript e gestito database PostgreSQL.",
-        "projects": [],
-        "tags": ["HTML", "CSS", "JavaScript", "jQuery", "C#", ".NET Framework", "PostgreSQL"]
+        "points": [
+          "Ho assunto la responsabilità tecnica del CRM aziendale, gestendo la manutenzione, la risoluzione dei bug e lo sviluppo di nuove funzionalità.",
+          "Ho collaborato direttamente con il reparto amministrativo per raccogliere i requisiti, individuare opportunità di miglioramento e tradurre le esigenze operative in soluzioni software.",
+          "Ho gestito lo sviluppo full stack con JavaScript e jQuery sul frontend e C# e .NET sul backend, lavorando anche su database PostgreSQL."
+        ]
       },
       {
-        "period": "Giu 2017 — Mar 2019",
-        "role": "ICT Developer",
+        "period": "Giu 2017 – Mar 2019",
+        "role": "Software Developer",
         "company": "Archiva Group",
-        "description": "Ho sviluppato applicazioni desktop con C# e WPF e flussi aziendali per trasformare dati tra formati e sistemi diversi.",
-        "projects": [],
-        "tags": ["C#", "WPF", "ETL", "Informatica", "Altova MapForce"]
+        "points": [
+          "Ho sviluppato applicazioni desktop in C# e WPF per automatizzare e velocizzare i processi interni.",
+          "Ho automatizzato la generazione e la conversione di documenti in diversi formati PDF, riducendo i passaggi manuali e i tempi di elaborazione."
+        ]
       }
     ]
   },
   "education": {
-    "sectionTitle": "Formazione e corsi.",
+    "sectionTitle": "Formazione e corsi",
     "groupEducation": "Percorso formativo",
     "groupCourses": "Corsi",
     "formal": [
       {
-        "period": "Ott 2022 — Dic 2022",
+        "period": "Ott 2022 – Dic 2022",
         "role": "React Academy (74h)",
-        "company": "IT Talent Factory / Job SelectJob",
-        "description": "Corso intensivo di specializzazione in React per lo sviluppo di applicazioni frontend moderne.",
-        "tags": ["React"]
+        "company": "IT Talent Factory / Job Select",
+        "description": "Corso intensivo di specializzazione in React per lo sviluppo di applicazioni frontend moderne."
       },
       {
-        "period": "Mag 2021 — Ago 2022",
+        "period": "Mag 2021 – Ago 2022",
         "role": "Master in Front-end Development (480h)",
         "company": "Start2impact University",
-        "description": "Percorso di alta formazione in sviluppo front-end: HTML, CSS, JavaScript, framework moderni e best practice.",
-        "tags": []
+        "description": "Percorso di alta formazione in sviluppo front-end: HTML, CSS, JavaScript, framework moderni e best practice."
       },
       {
-        "period": "Ott 2014 — Dic 2020",
+        "period": "Ott 2014 – Dic 2020",
         "role": "Laurea in Informatica",
-        "company": "Università degli Studi di Verona",
-        "description": "Laurea triennale in Informatica. GPA di 3.7 sulla scala americana (su una scala di 4.0), equivalente a 92 punti.",
-        "tags": []
+        "company": "Università di Verona",
+        "description": "Laurea triennale in Informatica, voto finale 91/110."
       }
     ],
     "courses": [
       {
         "role": "AI Coding for Real Engineers",
-        "company": "Matt Pocock / AI Hero",
-        "description": "Claude Code, pattern agentici, sviluppo assistito dall'AI.",
-        "tags": []
+        "company": "Matt Pocock / AI Hero"
       },
       {
         "role": "Build DeepSearch in TypeScript",
-        "company": "Matt Pocock / AI Hero",
-        "description": "Costruzione di un agente DeepSearch production-grade: AI SDK, ragionamento multi-step.",
-        "tags": []
+        "company": "Matt Pocock / AI Hero"
       },
       {
         "role": "AI SDK Crash Course",
-        "company": "Matt Pocock / AI Hero",
-        "description": "Streaming, tool use, agenti multi-step.",
-        "tags": []
+        "company": "Matt Pocock / AI Hero"
       },
       {
         "role": "Total TypeScript",
-        "company": "Matt Pocock",
-        "description": "Sistema dei tipi avanzato, generics, architettura applicativa.",
-        "tags": []
+        "company": "Matt Pocock"
       },
       {
         "role": "Spaghetti Prompt",
-        "company": "spaghettiprompt.it",
-        "description": "Corso di prompt engineering in lingua italiana.",
-        "tags": []
+        "company": "spaghettiprompt.it"
       }
     ]
   },
   "contact": {
     "title": "Cerchi qualcuno per il tuo team?",
-    "description": "Se hai una posizione aperta o vuoi semplicemente fare due chiacchiere, scrivimi: ti rispondo volentieri.",
-    "cta": "Scrivimi"
+    "description": "Se hai una posizione aperta o vuoi semplicemente fare due chiacchiere, scrivimi: ti rispondo volentieri."
   },
-  "footer": {
-    "copyright": "Tutti i diritti riservati."
+  "ui": {
+    "language": "Lingua",
+    "copy": "Copia indirizzo",
+    "copied": "Copiato",
+    "copyFailed": "Copia non riuscita",
+    "buildRun": "Avvia le due build",
+    "buildBefore": "Prima: circa 6 secondi",
+    "buildAfter": "Dopo: meno di 300 ms",
+    "refactor": "Le tre applicazioni",
+    "before": "Prima",
+    "after": "Dopo",
+    "feedStart": "Avvia i prezzi",
+    "feedStop": "Ferma",
+    "feedCut": "Stacca la connessione",
+    "feedReconnect": "Riconnetti",
+    "feedBuy": "Invia un ordine",
+    "feedIdle": "Avvia i prezzi, poi stacca la connessione.",
+    "feedOnline": "Connesso. Prova a staccare la connessione.",
+    "feedOffline": "Connessione caduta. Invia un ordine, poi riconnetti.",
+    "feedRecovering": "Recupero i prezzi persi.",
+    "feedRecovered": "Recuperati {prices, plural, one {# prezzo} other {# prezzi}} e {orders, plural, =0 {nessun ordine in sospeso} one {# ordine in sospeso} other {# ordini in sospeso}}.",
+    "feedPaused": "Prezzi fermi.",
+    "feedNote": "Dati simulati.",
+    "stage": "Fase del sinistro",
+    "stageOf": "Fase {stage} di 7",
+    "stageNote": "Forma grande: chi agisce. Piccola: chi segue la pratica. Fasi e ruoli d'esempio.",
+    "stagePlay": "Riproduci",
+    "stageStop": "Ferma",
+    "monthly": "Versamento mensile",
+    "years": "Durata",
+    "yearsValue": "{years} anni",
+    "monthlyValue": "{amount} al mese",
+    "outcome": "con un rendimento del 4% annuo",
+    "paid": "Versati",
+    "note": "Esempio con rendimenti costanti del 2, 4 e 6%. Non è una previsione.",
+    "claimRoles": ["Cliente", "Centro", "Perito", "Assicurazione"],
+    "claimStages": ["Apertura", "Documenti", "Perizia", "Preventivo", "Approvazione", "Riparazione", "Consegna"],
+    "stageLead": "Tocca a: {role}",
+    "garmentSend": "Invia un capo",
+    "garmentReady": "{count, plural, =10 {Lotto completo, pronto per il ritiro} one {# capo pronto per il ritiro} other {# capi pronti per il ritiro}}",
+    "skillsAlso": "Insieme a {skills}.",
+    "skillsRest": "+{count} che qui non servono"
   }
 }

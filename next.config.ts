@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/:path([^.]+)+",
+        // Unknown paths go home. The generated image routes have no file
+        // extension, so they must be excluded or social previews break.
+        source: "/:path((?!opengraph-image|icon)[^.]+)",
         destination: "/",
         permanent: false,
       },

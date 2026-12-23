@@ -26,7 +26,7 @@ pnpm run start    # Start production server
 pnpm run lint     # Run ESLint (next/core-web-vitals + typescript)
 ```
 
-There are no tests configured. Linting is the primary code quality check.
+No test runner is configured. Linting is the primary code quality check; `node lib/feed.test.mjs` checks the trading demo logic.
 
 ## Project Structure
 
@@ -40,26 +40,44 @@ app/
   robots.ts           # Robots.txt config
   sitemap.ts          # Sitemap config
 
-components/           # All UI components (10 files)
-  Header.tsx          # Fixed nav with skip-to-content link, language switcher
-  LanguageSwitcher.tsx# EN/IT toggle with cookie persistence
-  HeroSection.tsx     # Animated hero with gradient blobs, floating particles
-  AboutSection.tsx    # Bio with scroll-driven accent line animation
-  SkillsSection.tsx   # 6 skill categories with mouse-follow glow cards
-  ExperienceSection.tsx # Career timeline with sticky card stacking
-  ExperienceCard.tsx  # Individual timeline entry with sticky positioning
-  ContactSection.tsx  # CTA with animated ambient glow, email/social links
-  CvModal.tsx         # PDF viewer modal (iframe, ESC to close)
-  Footer.tsx          # Social icons, copyright, back-to-top
+components/           # All UI components
+  Header.tsx          # Sticky nav: skip link, section links, language switcher
+  DockingName.tsx     # Hero name that shrinks into the navbar logo on scroll (client)
+  LanguageSwitcher.tsx# IT/EN toggle with cookie persistence (client)
+  HeroSection.tsx     # Name, role, CTAs
+  AboutSection.tsx    # Bio
+  MobileMenu.tsx      # Full-screen menu under `md:`, native popover (client)
+  FreelanceProjects.tsx # The freelance job: sticky bar plus one full-width sheet per project, each with its own colour and layout
+  SectionLinks.tsx    # Nav links that mark the section being read (client, logic in lib/useCurrentSection.ts)
+  ProjectIndex.tsx    # Sticky freelance bar that marks the project being read (client)
+  TodubaDemo.tsx      # Before/after refactoring, CSS only (radios + `:has()`)
+  TradingDemo.tsx     # Price chart the visitor can disconnect, plays once by itself, drawn on a canvas (client, logic in lib/feed.ts)
+  RedDemo.tsx         # Claim stages across four user roles, plays once by itself when in view (client)
+  MeappDemo.tsx       # A garment travels from the app to the two back offices (client)
+  MomDemo.tsx         # Investment simulator (client)
+  ExperienceSection.tsx # Career, newest first: freelance with its projects, Primaton in full, earlier jobs as `<details>` rows
+  BuildRace.tsx       # Primaton build times replayed at real speed (client)
+  SkillsSection.tsx   # Skills, needs and the skills each need takes
+  SkillPicker.tsx     # "What do you need?": four skills large, the rest folded (client)
+  EducationSection.tsx# Education and courses
+  ContactSection.tsx  # Email, social links, footer
+  CopyButton.tsx      # Copies the email address (client)
+
+lib/
+  feed.ts             # Reducer and autoplay script of the trading demo
+  useCurrentSection.ts # Which section is being read, for the navbar, mobile menu and freelance bar
+  feed.test.mjs       # Its check: `node lib/feed.test.mjs`
+
+assets/               # Static font used by opengraph-image.tsx
 
 i18n/
-  request.ts          # Server-side locale resolution (reads "locale" cookie, defaults to "it")
+  request.ts          # Server-side locale resolution ("locale" cookie, then Accept-Language, then "it")
 
 locales/
   en.json             # English translations
   it.json             # Italian translations
 
-public/               # Static assets: CV PDF, favicons, webmanifest
+public/               # Static assets: CV PDFs (EN, IT), favicons, webmanifest
 ```
 
 ## Key Conventions
@@ -74,32 +92,30 @@ public/               # Static assets: CV PDF, favicons, webmanifest
 - Components are default-exported and named after their file (`Header.tsx` exports `Header`).
 - Client components use `"use client"` directive at the top of the file.
 - Server components (layout, page) use async functions with `next-intl/server` for translations.
-- Client components use `useTranslations` from `next-intl` for translations.
+- Sections are server components using `useTranslations`. Client components may only read the `ui` namespace: it is the only one `layout.tsx` sends to the browser.
 
 ### Styling
 
 - Dark theme only — enforced via `color-scheme: dark` on `<html>`.
 - CSS variables defined in `globals.css` and exposed to Tailwind via `@theme inline` block:
-  - `--background: #0a0a0a`, `--foreground: #ededed`, `--accent: #6366f1`
-  - `--card-bg`, `--card-border`, `--muted`, `--accent-light`
-- Fonts: Geist (sans) and Geist Mono loaded via `next/font/google`.
+  - `--background: #121317`, `--foreground: #eceef2`, `--accent: #2238ff`
+  - `--highlight: #ffe14d` (hero CTA, hover, focus, demo highlights and the MeApp sheet), `--card-border`, `--muted`, `--accent-light`
+- Light sheets (Red Software, MeApp) set `data-ground="light"`: it switches the focus outline to a dark colour.
+- Font: Mona Sans (variable, `wdth` axis) loaded via `next/font/google`.
 - Mobile-first responsive design. Primary breakpoint: `sm:` (640px).
 
 ### Animations
 
-- Uses the `motion` package (not `framer-motion` — the import path is `"motion/react"`).
-- Scroll-driven animations via `useScroll` and `useTransform` hooks.
-- Entrance animations via `initial` / `animate` / `whileInView` props.
-- Mouse-follow glow effects tracked with `onMouseMove` handlers.
-- Staggered delays for sequential element entrances.
+- Uses the `motion` package (not `framer-motion` — the import path is `"motion/react"`); render `m.*` from `"motion/react-m"` inside `LazyMotion`, never `motion.*`, to keep the bundle small.
+- Motion is limited to the hero name docking into the navbar, the trading and claim demos playing once when they appear (they stop by themselves or at the first click), one garment sent when the MeApp demo appears, and animations the visitor starts.
 
 ### Internationalization
 
 - Two locales: `"it"` (Italian, default) and `"en"` (English).
-- Locale stored in a cookie named `"locale"`.
+- Locale stored in a cookie named `"locale"`. Without it, the first of `it`/`en` in `Accept-Language` is used; other languages get `en`, a missing header gets `it`.
 - Translation files at `locales/en.json` and `locales/it.json`.
 - All user-visible strings must be translated — never hardcode display text.
-- Translation keys are namespaced: `metadata.*`, `hero.*`, `about.*`, `skills.*`, `experience.*`, `contact.*`, `footer.*`.
+- Translation keys are namespaced: `metadata.*`, `header.*`, `hero.*`, `projects.*`, `about.*`, `skills.*`, `experience.*`, `education.*`, `contact.*`, `ui.*`.
 
 ### SEO
 
@@ -113,8 +129,8 @@ public/               # Static assets: CV PDF, favicons, webmanifest
 - Semantic HTML: `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`.
 - Skip-to-content link in Header targeting `#main-content`.
 - ARIA attributes (`aria-label`, `aria-labelledby`, `aria-hidden`, `role`) used throughout.
-- Keyboard navigation support (ESC to close modals).
-- Section IDs for anchor navigation: `#about`, `#skills`, `#experience`, `#contact`.
+- Sliders in the project demos are native range inputs, so they work from the keyboard.
+- Section IDs for anchor navigation: `#experience` (and one per freelance project, e.g. `#toduba`), `#about`, `#skills`, `#education`, `#contact`.
 
 ## Configuration Files
 
@@ -136,8 +152,14 @@ public/               # Static assets: CV PDF, favicons, webmanifest
 
 ### New Experience Entry
 
-Add the entry to the `experience.jobs` array in both `locales/en.json` and `locales/it.json` with: `period`, `role`, `company`, `description`, and `tags` (comma-separated string).
+The first two entries are laid out by hand (freelance, Primaton); the rest become rows.
 
-### New Skill Category
+Add the entry to `experience.items` in both locale files with: `period`, `role`, `company`, and `points` (array).
 
-Add the category to the `skills.categories` array in both locale files with: `title` and `items` (array of strings).
+### New Project
+
+Add it to `projects.items` in both locale files, keyed by id, with `name`, `short`, `kind` and `points`. Then add its sheet to `FreelanceProjects.tsx` with its own layout and demo or figure.
+
+### New Skill
+
+Add it to `SKILLS` in `SkillsSection.tsx` and to the `NEEDS` it serves (`lead`: four, shown large; `also`: listed below). If its name needs translating, use a key and add it to `skills.names` in both locale files. A new need also takes a label in `skills.needs`.

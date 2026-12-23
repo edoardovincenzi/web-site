@@ -4,194 +4,254 @@
     "description": "Portfolio of Edoardo Vincenzi, Senior Software Engineer focused on frontend engineering and architecture with React, Next.js and TypeScript. Developing software since 2017."
   },
   "header": {
-    "switchLang": "IT"
+    "skip": "Skip to content",
+    "nav": "Main navigation",
+    "menu": "Menu",
+    "close": "Close",
+    "experience": "Experience",
+    "about": "About me",
+    "skills": "Skills",
+    "education": "Education",
+    "contact": "Contact"
   },
   "hero": {
-    "subtitle": "Hi, I'm Edoardo",
-    "title": "Senior<br></br> Software Engineer.",
+    "title": "Senior Software Engineer",
     "tagline": "I build and modernize frontends with React, Next.js and TypeScript, working with design and backend teams to take products from initial requirements to production.",
-    "availability": "Open to new opportunities · Full-time, remote or hybrid",
-    "cta": "Learn more",
-    "ctaContact": "Contact me"
+    "availability": "Open to full-time roles, remote or hybrid.",
+    "cta": "Email me",
+    "cv": "Read my CV (PDF)",
+    "cvHref": "/Edoardo%20Vincenzi%20CV.pdf"
   },
-  "about": {
-    "sectionTitle": "About me.",
-    "p1": "I've been developing software since 2017. I specialize in frontend engineering and architecture with React, Next.js and TypeScript, and my work has also included backend development and UX/UI design.",
-    "p2": "I work with people across design, product and engineering to decide what to build and get it into production. As products grow, I focus on keeping interfaces fast and easy to use, and the code reliable and easy for other developers to change.",
-    "p3": "I'm open to roles where I can take responsibility for a product area and help improve it over time."
-  },
-  "skills": {
-    "sectionTitle": "Skills.",
-    "scrollLeft": "Scroll left",
-    "scrollRight": "Scroll right",
-    "categories": {
-      "frontend": {
-        "title": "Frontend",
-        "items": ["React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "HTML", "CSS", "i18n"]
+  "projects": {
+    "intro": "Five projects, and you can try each of them here.",
+    "index": "Freelance projects",
+    "items": {
+      "toduba": {
+        "name": "Toduba",
+        "short": "Toduba",
+        "kind": "Employee benefits and meal vouchers",
+        "points": [
+          "Three React and Next.js applications for a platform with 150,000+ active users. I led the refactoring and brought them into a monorepo, with one architecture and shared logic and components.",
+          "Unit, integration and end-to-end tests covered the move: the migration went live with zero downtime."
+        ]
       },
-      "backend": {
-        "title": "Backend & Database",
-        "items": ["Node.js", "NestJS", "REST APIs", "PostgreSQL", "SQL", "Prisma", "Data mapping / ETL", "C# / .NET (legacy)"]
+      "trading": {
+        "name": "Real-time trading simulator",
+        "short": "Trading",
+        "kind": "",
+        "points": [
+          "I was the sole frontend engineer. I built the web app and optimized the charts, which update as prices change.",
+          "The hard part is when the connection drops: retries and API checks recover missed SSE events, reconcile unconfirmed orders against the order history and restore the match."
+        ]
       },
-      "design": {
-        "title": "Design",
-        "items": ["Figma", "UX/UI Design", "User Flows", "Design Systems", "WCAG Accessibility", "Penpot"]
+      "red": {
+        "name": "Red Software",
+        "short": "Red Software",
+        "kind": "Automotive insurance claims",
+        "points": [
+          "A platform for a nationwide network of service centers. It follows a claim through 7 stages, including inspections, estimates and repairs, with different workflows for 4 user roles.",
+          "I designed the frontend architecture and led development in Next.js and TypeScript on a three-person team. I also contributed to the NestJS APIs and queries."
+        ]
       },
-      "ai": {
-        "title": "AI & Development Tools",
-        "items": ["Claude Code", "OpenAI Codex", "Vercel AI SDK"]
+      "meapp": {
+        "name": "MeApp",
+        "short": "MeApp",
+        "kind": "Clothing collection and recycling",
+        "points": [
+          "Two React back-office apps track clothing through collection centers, from drop-off to pickup. I designed the architecture and led development.",
+          "I also built the React Native app and simplified the user flows together with the designer."
+        ]
       },
-      "mobile": {
-        "title": "Mobile",
-        "items": ["React Native", "Expo", "NativeWind", "Supabase", "EAS"]
-      },
-      "state": {
-        "title": "State Management",
-        "items": ["TanStack Query (React Query)", "Zustand", "Redux", "Redux-Saga"]
-      },
-      "ui": {
-        "title": "UI & Styling",
-        "items": ["Tailwind CSS", "shadcn/ui", "Material UI", "Ant Design", "Storybook", "Styled Components"]
-      },
-      "testing": {
-        "title": "Testing",
-        "items": ["Playwright", "Vitest", "React Testing Library", "Cypress", "Mock Service Worker (MSW)", "Jest", "React Native Testing Library", "Maestro"]
-      },
-      "tools": {
-        "title": "Tools & Architecture",
-        "items": ["Micro Frontends", "Module Federation", "Server-Sent Events (SSE)", "Git", "Vercel", "AWS EC2", "Turborepo", "Design Patterns", "NextAuth", "Sentry"]
+      "mom": {
+        "name": "Mom",
+        "short": "Mom",
+        "kind": "Financial planning",
+        "points": [
+          "I designed in Figma and built in React the screens for simulating an investment, reading the projections and subscribing to a plan, following WCAG guidelines.",
+          "With business stakeholders I redesigned the customer and back-office workflows, combining steps that weren't needed."
+        ]
       }
     }
   },
+  "about": {
+    "sectionTitle": "About me",
+    "p1": "Many of the jobs above started with a frontend that had outgrown itself: three applications solving the same things in different ways, a monolith to split into six, a build that took six seconds.",
+    "p2": "My work is putting that back in order without stopping the people who use the product. I've also worked on backend and UX/UI, so I can talk it through with whoever writes the APIs and whoever draws the screens.",
+    "p3": "I'm looking for a role where I can help shape technical decisions and see a product through from requirements to release."
+  },
+  "skills": {
+    "sectionTitle": "Skills",
+    "question": "What do you need?",
+    "note": "These are examples, a starting point. Every application is different: I look at it first, then we decide what to use and what to leave out.",
+    "needs": {
+      "rebuild": "A frontend rebuilt",
+      "fullStack": "A full-stack product",
+      "mobile": "A mobile app",
+      "realTime": "Real-time data",
+      "designSystem": "A design system",
+      "ai": "An AI feature"
+    },
+    "names": {
+      "microfrontends": "Microfrontends",
+      "accessibility": "WCAG accessibility",
+      "userFlows": "User flows",
+      "roles": "Roles and permissions"
+    },
+    "languages": "I speak Italian (native), English (C1 certified) and French (B1)."
+  },
   "experience": {
-    "sectionTitle": "Experience.",
-    "viewCv": "View CV",
-    "cvTitle": "Curriculum vitae",
-    "downloadCv": "Download",
-    "closeCv": "Close CV",
-    "pdfFallback": "Your browser does not support inline PDF viewing.",
+    "sectionTitle": "Experience",
     "items": [
       {
-        "period": "Sep 2024 — Present",
+        "period": "Sep 2024 – Present",
         "role": "Senior Frontend Engineer & UX/UI Designer",
         "company": "Freelance",
-        "description": "I work on frontend architecture, development and UX/UI design for web and mobile products. Selected projects:",
-        "projects": [
-          { "name": "Toduba", "detail": "Modernized 3 Next.js and React applications for an employee benefits and meal voucher platform with 150,000+ active users. Introduced shared standards, reusable components and automated tests, and migrated to production with zero downtime." },
-          { "name": "Red Software", "detail": "Led frontend architecture in a 3-person engineering team building an automotive claims platform with Next.js and TypeScript. Implemented workflows for 7 claim stages and 4 user profiles, including bookings, quotes, document checks and interactive maps. Contributed to NestJS APIs and database queries." },
-          { "name": "MeApp", "detail": "Led development of 2 back-office apps and 1 mobile app for a recycling startup using React, React Native and TypeScript. Worked with the designer on user journeys and owned the frontend architecture and implementation." },
-          { "name": "Mom", "detail": "Led UX/UI design and frontend development for an investment platform. Designed flows in Figma and built simulations, growth forecasts, subscriptions and user management with React, Vite and TypeScript, following WCAG requirements." }
-        ],
-        "tags": ["React", "Next.js", "TypeScript", "React Native", "Vite", "NestJS", "Figma", "WCAG", "Vitest", "React Testing Library", "Playwright"]
+        "points": []
       },
       {
-        "period": "Aug 2024 — Jun 2025",
+        "period": "Aug 2024 – Jun 2025",
         "role": "Senior Frontend Engineer & UX/UI Designer",
         "company": "Primaton",
-        "description": "Coordinated and mentored a small frontend team and led UX/UI design and development for new React and TypeScript applications. Built a micro-frontend architecture for 6 apps and worked with DevOps to migrate 5 existing apps from a monolith using Module Federation. Cut build times from about 6 seconds to under 300 ms and set up automated tests with Cypress and React Testing Library.",
-        "projects": [],
-        "tags": ["React", "TypeScript", "Zustand", "Material UI", "Redux", "Tailwind CSS", "Figma", "Module Federation", "Cypress", "React Testing Library"]
+        "points": [
+          "Designed a microfrontend architecture and worked with DevOps to migrate all 6 applications from the monolith using Module Federation.",
+          "Owned state management across all six applications and optimized frontend performance.",
+          "Cut build times from about 6 seconds to under 300 milliseconds, a reduction of roughly 95%.",
+          "Coordinated a frontend team and provided mentoring and technical guidance. Led UX/UI design and introduced automated tests with Cypress and React Testing Library."
+        ]
       },
       {
-        "period": "Jun 2024 — Jul 2024",
-        "role": "Frontend Engineer & UI Designer",
+        "period": "Jun 2024 – Jul 2024",
+        "role": "Software Engineer & UX/UI Designer",
         "company": "Alma Iura (Freelance)",
-        "description": "Built legal management software with Vue.js and TypeScript, from initial requirements through implementation. Mapped user journeys, designed and built the frontend, and contributed to automated testing.",
-        "projects": [],
-        "tags": ["Vue.js", "TypeScript", "Figma", "Penpot", "Cypress", "Vitest"]
+        "points": [
+          "Contributed to full-stack development of a legal management platform, from gathering requirements and designing the user experience to implementing features.",
+          "Built the frontend with Vue.js and TypeScript, implemented business logic and helped design and develop APIs with Node.js and Express."
+        ]
       },
       {
-        "period": "Oct 2021 — Oct 2023",
+        "period": "Oct 2021 – Oct 2023",
         "role": "Frontend Developer",
         "company": "Archiva Group",
-        "description": "Built new products with the R&D team, including a document management system, a labeling tool and user and role management tools. Established frontend coding standards adopted by in-house and external developers. Designed a shared Material UI theme and component library, documented components with Storybook, and wrote automated tests with Cypress and React Testing Library.",
-        "projects": [],
-        "tags": ["React", "TypeScript", "Material UI", "Storybook", "Cypress", "React Testing Library"]
+        "points": [
+          "Built a document management system, a labeling tool and a user and role management interface with React and TypeScript on the R&D team.",
+          "Established frontend coding standards adopted by both in-house and external developers.",
+          "Created a shared Material UI theme and component library documented in Storybook. Teams reused both across new products to keep interfaces consistent and avoid duplicating work.",
+          "Wrote automated tests with Cypress and React Testing Library."
+        ]
       },
       {
-        "period": "Jan 2021 — Oct 2021",
+        "period": "Jan 2021 – Oct 2021",
         "role": "Software Developer",
         "company": "Enerj",
-        "description": "Built CRM features with C#/.NET and JavaScript and managed PostgreSQL databases.",
-        "projects": [],
-        "tags": ["HTML", "CSS", "JavaScript", "jQuery", "C#", ".NET Framework", "PostgreSQL"]
+        "points": [
+          "Took technical ownership of the company's CRM, maintaining the application, fixing bugs and delivering new features.",
+          "Worked directly with the administration team to gather requirements, identify opportunities for improvement and translate operational needs into CRM features.",
+          "Handled full-stack development with JavaScript and jQuery on the frontend and C# and .NET on the backend, and maintained PostgreSQL databases."
+        ]
       },
       {
-        "period": "Jun 2017 — Mar 2019",
-        "role": "ICT Developer",
+        "period": "Jun 2017 – Mar 2019",
+        "role": "Software Developer",
         "company": "Archiva Group",
-        "description": "Built C# and WPF desktop applications and enterprise workflows that transformed data across different formats and systems.",
-        "projects": [],
-        "tags": ["C#", "WPF", "ETL", "Informatica", "Altova MapForce"]
+        "points": [
+          "Built internal desktop applications with C# and WPF to automate and streamline business processes.",
+          "Developed tools to automate document generation and conversion across multiple PDF formats, reducing manual work and speeding up document processing."
+        ]
       }
     ]
   },
   "education": {
-    "sectionTitle": "Education & Courses.",
+    "sectionTitle": "Education and courses",
     "groupEducation": "Education",
     "groupCourses": "Courses",
     "formal": [
       {
-        "period": "Oct 2022 — Dec 2022",
+        "period": "Oct 2022 – Dec 2022",
         "role": "React Academy (74h)",
-        "company": "IT Talent Factory / Job SelectJob",
-        "description": "Intensive React specialization course for building modern frontend applications.",
-        "tags": ["React"]
+        "company": "IT Talent Factory / Job Select",
+        "description": "Intensive React specialization course for building modern frontend applications."
       },
       {
-        "period": "May 2021 — Aug 2022",
+        "period": "May 2021 – Aug 2022",
         "role": "Front-end Development Master Program (480h)",
         "company": "Start2impact University",
-        "description": "Advanced training program in front-end development: HTML, CSS, JavaScript, modern frameworks, and best practices.",
-        "tags": []
+        "description": "Advanced training program in front-end development: HTML, CSS, JavaScript, modern frameworks, and best practices."
       },
       {
-        "period": "Oct 2014 — Dec 2020",
+        "period": "Oct 2014 – Dec 2020",
         "role": "Bachelor's Degree in Computer Science",
         "company": "University of Verona",
-        "description": "Bachelor's degree in Computer Science. Achieved a GPA of 3.7 on the American GPA scale (on a scale of 4.0), equivalent to 92 points.",
-        "tags": []
+        "description": "Bachelor's degree in Computer Science, final grade 91/110."
       }
     ],
     "courses": [
       {
         "role": "AI Coding for Real Engineers",
-        "company": "Matt Pocock / AI Hero",
-        "description": "Claude Code, agentic patterns, AI-assisted development.",
-        "tags": []
+        "company": "Matt Pocock / AI Hero"
       },
       {
         "role": "Build DeepSearch in TypeScript",
-        "company": "Matt Pocock / AI Hero",
-        "description": "Building a production-grade DeepSearch agent: AI SDK, multi-step reasoning.",
-        "tags": []
+        "company": "Matt Pocock / AI Hero"
       },
       {
         "role": "AI SDK Crash Course",
-        "company": "Matt Pocock / AI Hero",
-        "description": "Streaming, tool use, multi-step agents.",
-        "tags": []
+        "company": "Matt Pocock / AI Hero"
       },
       {
         "role": "Total TypeScript",
-        "company": "Matt Pocock",
-        "description": "Advanced type system, generics, application architecture.",
-        "tags": []
+        "company": "Matt Pocock"
       },
       {
         "role": "Spaghetti Prompt",
-        "company": "spaghettiprompt.it",
-        "description": "Italian-language prompt engineering course.",
-        "tags": []
+        "company": "spaghettiprompt.it"
       }
     ]
   },
   "contact": {
     "title": "Looking for someone to join your team?",
-    "description": "If you have an open role or just want to have a chat, drop me a line. I'll be happy to get back to you.",
-    "cta": "Get in touch"
+    "description": "If you have an open role or just want to have a chat, drop me a line. I'll be happy to get back to you."
   },
-  "footer": {
-    "copyright": "All rights reserved."
+  "ui": {
+    "language": "Language",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "buildRun": "Run both builds",
+    "buildBefore": "Before: about 6 seconds",
+    "buildAfter": "After: under 300 ms",
+    "refactor": "The three applications",
+    "before": "Before",
+    "after": "After",
+    "feedStart": "Start the prices",
+    "feedStop": "Stop",
+    "feedCut": "Cut the connection",
+    "feedReconnect": "Reconnect",
+    "feedBuy": "Send an order",
+    "feedIdle": "Start the prices, then cut the connection.",
+    "feedOnline": "Connected. Try cutting the connection.",
+    "feedOffline": "Connection lost. Send an order, then reconnect.",
+    "feedRecovering": "Recovering the missed prices.",
+    "feedRecovered": "Recovered {prices, plural, one {# price} other {# prices}} and {orders, plural, =0 {no pending orders} one {# pending order} other {# pending orders}}.",
+    "feedPaused": "Prices stopped.",
+    "feedNote": "Simulated data.",
+    "stage": "Claim stage",
+    "stageOf": "Stage {stage} of 7",
+    "stageNote": "Large shape: who acts. Small: who follows the claim. Example stages and roles.",
+    "stagePlay": "Play",
+    "stageStop": "Stop",
+    "monthly": "Monthly deposit",
+    "years": "Duration",
+    "yearsValue": "{years} years",
+    "monthlyValue": "{amount} a month",
+    "outcome": "at a 4% yearly return",
+    "paid": "Paid in",
+    "note": "Example with constant returns of 2, 4 and 6%. Not a forecast.",
+    "claimRoles": ["Customer", "Center", "Inspector", "Insurer"],
+    "claimStages": ["Opening", "Documents", "Inspection", "Estimate", "Approval", "Repair", "Handover"],
+    "stageLead": "Acting now: {role}",
+    "garmentSend": "Send a garment",
+    "garmentReady": "{count, plural, =10 {Batch complete, ready for pickup} one {# garment ready for pickup} other {# garments ready for pickup}}",
+    "skillsAlso": "Together with {skills}.",
+    "skillsRest": "+{count} you won't need here"
   }
 }

@@ -1,28 +1,10 @@
-"use client";
-
 import { useTranslations } from "next-intl";
-import { motion } from "motion/react";
 
 interface EducationItem {
   period?: string;
   role: string;
   company: string;
-  description: string;
-}
-
-function EducationCard({ item }: { item: EducationItem }) {
-  return (
-    <div className="flex h-full flex-col rounded-2xl border border-card-border bg-card-bg p-6 transition-colors duration-300 hover:border-accent/30">
-      {item.period && (
-        <span className="mb-3 w-fit rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent-light">
-          {item.period}
-        </span>
-      )}
-      <span className="text-xs uppercase tracking-wide text-muted">{item.company}</span>
-      <h4 className="mt-1 mb-2 text-base font-semibold">{item.role}</h4>
-      <p className="text-sm leading-relaxed text-muted">{item.description}</p>
-    </div>
-  );
+  description?: string;
 }
 
 export default function EducationSection() {
@@ -33,33 +15,25 @@ export default function EducationSection() {
   ];
 
   return (
-    <section id="education" aria-labelledby="education-heading" className="py-16">
-      <div className="mx-auto max-w-5xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-10"
-        >
-          <h2 id="education-heading" className="text-4xl font-bold tracking-tight">
-            {t("sectionTitle")}
-          </h2>
-        </motion.div>
-
-        {groups.map((group) => (
-          <div key={group.title} className="mb-10 last:mb-0">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-muted">
-              {group.title}
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {group.items.map((item) => (
-                <EducationCard key={item.role} item={item} />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+    <section id="education" aria-labelledby="education-heading" className="page-grid gap-y-16 py-24 sm:py-36">
+      <h2 id="education-heading" className="section-title col-span-12">
+        {t("sectionTitle")}
+      </h2>
+      {groups.map((group) => (
+        <div key={group.title} className="col-span-12 lg:col-span-6">
+          <h3 className="mb-8 text-2xl font-semibold tracking-tight sm:text-4xl">{group.title}</h3>
+          <ul className="space-y-8">
+            {group.items.map((item) => (
+              <li key={item.role} className="max-w-[56ch]">
+                <h4 className="text-lg font-semibold">{item.role}</h4>
+                <p className="text-accent-light">{item.company}</p>
+                {item.period && <p className="text-muted">{item.period}</p>}
+                {item.description && <p className="mt-2 leading-relaxed text-muted">{item.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }

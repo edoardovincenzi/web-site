@@ -5,7 +5,6 @@ import SkillsSection from '@/components/SkillsSection';
 import ExperienceSection from '@/components/ExperienceSection';
 import EducationSection from '@/components/EducationSection';
 import ContactSection from '@/components/ContactSection';
-import Footer from '@/components/Footer';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -28,13 +27,12 @@ export default function Home() {
       <Header />
       <main id='main-content'>
         <HeroSection />
+        <ExperienceSection />
         <AboutSection />
         <SkillsSection />
-        <ExperienceSection />
         <EducationSection />
         <ContactSection />
       </main>
-      <Footer />
     </>
   );
 }

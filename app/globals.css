@@ -1,20 +1,15 @@
 @import "tailwindcss";
 
+/* Dark grey and off-white rather than pure black and white, which glare and blur.
+   Every text colour reaches 4.5:1 on --background. */
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --accent: #6366f1;
-  --accent-light: #a5b4fc;
-  --card-bg: #18181b;
-  --card-border: #27272a;
-  --muted: #a1a1aa;
-  --card-peek: 44px;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --card-peek: 30px;
-  }
+  --background: #121317;
+  --foreground: #eceef2;
+  --muted: #b4b8c2;
+  --card-border: #363942;
+  --accent: #2238ff;
+  --accent-light: #a9b3ff;
+  --highlight: #ffe14d;
 }
 
 @theme inline {
@@ -22,43 +17,255 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
-  --color-card-bg: var(--card-bg);
   --color-card-border: var(--card-border);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-highlight: var(--highlight);
+  --font-sans: var(--font-mona);
 }
 
 html {
-  scroll-behavior: smooth;
   color-scheme: dark;
+  scroll-padding-top: 4rem;
+  background: var(--background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  font-family: var(--font-mona), sans-serif;
 }
 
-@keyframes glow-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.05); }
+body:has([data-docking]) h1 {
+  opacity: 0;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 4px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
+[data-ground="light"] :focus-visible {
+  outline-color: var(--background);
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--card-border);
-  border-radius: 3px;
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1rem;
+  margin-inline: auto;
+  max-width: 96rem;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 640px) {
+    column-gap: 1.5rem;
+    padding-inline: 2.5rem;
+  }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+/* Shared by the h1 and its copy in DockingName: the two must match exactly. */
+@utility hero-name {
+  font-size: min(19.4vw, 31svh, 19.5rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+}
+
+@utility project-name {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+  text-wrap: balance;
+}
+
+/* Links of the navbar and of the freelance bar; the current one is marked. */
+@utility nav-link {
+  padding: 0.25rem 0.5rem;
+  color: var(--muted);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--foreground);
+  }
+
+  &[aria-current] {
+    background: var(--highlight);
+    color: #000;
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 200ms, background-color 200ms;
+  }
+}
+
+@utility company-name {
+  font-size: clamp(3.5rem, 11vw, 11rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+
+@utility demo-button {
+  cursor: pointer;
+  border: 2px solid currentColor;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+
+  &:hover {
+    border-color: var(--highlight);
+    background: var(--highlight);
+    color: #000;
+  }
+}
+
+/* On light sheets the yellow hover would vanish. */
+@utility demo-button-dark {
+  &:hover {
+    border-color: var(--background);
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@utility section-title {
+  font-stretch: 125%;
+  font-weight: 750;
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* Sliders inside the project demos: a thick line and a block, in the sheet's own ink. */
+.slider {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 3rem;
+  cursor: pointer;
+  background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.75rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+}
+
+.slider::-moz-range-thumb {
+  width: 1.75rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+}
+
+/* As wide as a column of the claim board, so the thumb lines up with its stage. */
+.slider-stages::-webkit-slider-thumb {
+  width: calc(100% / 7);
+}
+
+.slider-stages::-moz-range-thumb {
+  width: calc(100% / 7);
+}
+
+.refactor-part {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: var(--bw);
+  height: var(--bh);
+  border: 2px solid #fff;
+  border-radius: var(--br);
+  rotate: var(--bt);
+}
+
+.refactor:has([value="after"]:checked) .refactor-part {
+  left: var(--ax);
+  top: var(--ay);
+  width: var(--aw);
+  height: var(--ah);
+  border-radius: var(--ar);
+  rotate: var(--at);
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .refactor-part {
+    transition: all 600ms cubic-bezier(0.7, 0, 0.2, 1);
+  }
+}
+
+/* Skills coming up when the visitor picks a need. */
+@media (prefers-reduced-motion: no-preference) {
+  .skill-rise {
+    animation: rise 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+
+/* Mobile menu: a curtain drops from the navbar, then the links come up one after the other.
+   Hidden by visibility, not display: Firefox cannot animate towards `display: none`. */
+@media (prefers-reduced-motion: no-preference) {
+  #menu {
+    display: block;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 300ms cubic-bezier(0.7, 0, 0.2, 1), visibility 300ms;
+  }
+
+  #menu:popover-open {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-duration: 450ms;
+  }
+
+  #menu:popover-open .menu-link {
+    animation: unveil 550ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(150ms + var(--i) * 55ms) backwards;
+  }
+}
+
+/* The clip follows the shift, so the link seems to rise from behind an edge. */
+@keyframes unveil {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes build {
+  from {
+    transform: scaleX(0);
+  }
 }
