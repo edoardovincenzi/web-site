@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Edoardo Vincenzi · Portfolio
 
-## Getting Started
+[Visit the portfolio](https://www.edoardovincenzi.com) · [Try the trading simulator](https://www.edoardovincenzi.com/#trading) · [LinkedIn](https://www.linkedin.com/in/edoardo-vincenzi/)
 
-First, run the development server:
+I’m a senior frontend engineer based near Verona, Italy. Most of my client work lives in private repositories. I built five small demos so you can try the interactions, inspect the code and see how I approach frontend problems.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<a href="https://www.edoardovincenzi.com"><img src="https://github.com/user-attachments/assets/a6bbdccf-e74a-4b88-a60a-504f3f610735" width="71%" alt="Desktop portfolio with oversized typography, contact links and an introduction to my frontend work" /></a> <a href="https://www.edoardovincenzi.com"><img src="https://github.com/user-attachments/assets/67518517-18ad-4e76-9fc0-77afab63b7d4" width="27%" alt="Mobile layout with the navigation collapsed and introduction stacked below the contact links" /></a>
+
+## What happens to an order when the connection drops?
+
+In the original trading simulator, I used retries and API checks to reconcile missed events with the order history. This [interactive demo](https://www.edoardovincenzi.com/#trading) simulates the same problem locally. You can reproduce a failure without a server or a trading account.
+
+Start the prices, cut the connection, send an order and reconnect. The yellow line shows the prices you missed. The dot marks the order you placed while offline.
+
+[![Trading demo after reconnecting, with 31 recovered prices and one reconciled order](https://github.com/user-attachments/assets/7528c8aa-6c79-4842-9f7f-0b1a83fe723d)](https://www.edoardovincenzi.com/#trading)
+
+```mermaid
+stateDiagram-v2
+    online --> offline : Connection lost
+    offline --> recovering : Reconnect
+    recovering --> online : Gap filled
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Reconnecting and catching up are separate steps.** The [TypeScript reducer](lib/feed.ts) keeps track of how far recovery has progressed. An order stays pending until recovery reaches the point where it was placed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The [React component](components/TradingDemo.tsx) draws the chart on Canvas. Keeping the state transitions separate lets me [test the recovery logic](lib/feed.test.mjs) without mounting React, drawing a chart or waiting for a real connection to fail.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Four more demos
 
-## Learn More
+| Project | Try it | Source |
+| --- | --- | --- |
+| [Toduba](https://www.edoardovincenzi.com/#toduba) | Switch between the original layouts and a shared architecture across three apps. | [Before and after](components/TodubaDemo.tsx) |
+| [Red Software](https://www.edoardovincenzi.com/#red) | Step through an insurance claim and see which role takes the lead at each stage. | [Claim workflow](components/RedDemo.tsx) |
+| [MeApp](https://www.edoardovincenzi.com/#meapp) | Send a garment and watch the collection center’s pickup count change. | [Collection flow](components/MeappDemo.tsx) |
+| [Mom](https://www.edoardovincenzi.com/#mom) | Adjust the monthly deposit and duration to compare contributions with projected growth. | [Projection calculator](components/MomDemo.tsx) |
 
-To learn more about Next.js, take a look at the following resources:
+## Running locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and next-intl. Use Node.js 24 and pnpm to run the site and the standalone feed checks.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+pnpm install
+pnpm dev
+```
 
-## Deploy on Vercel
+Open [localhost:3000](http://localhost:3000). The [trading demo](http://localhost:3000/#trading) runs in the browser.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Purpose |
+| --- | --- |
+| `node lib/feed.test.mjs` | Check order recovery, autoplay and price interpolation |
+| `pnpm lint` | Run ESLint |
+| `pnpm build` | Create the production build |
+| `pnpm start` | Serve the production build locally |
