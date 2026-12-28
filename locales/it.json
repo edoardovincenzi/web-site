@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Edoardo Vincenzi — Senior Software Engineer (Architettura frontend)",
+    "title": "Edoardo Vincenzi — Senior Software Engineer",
     "description": "Portfolio di Edoardo Vincenzi, Senior Software Engineer specializzato in sviluppo e architettura frontend con React, Next.js e TypeScript. Sviluppo software dal 2017."
   },
   "header": {
@@ -76,8 +76,8 @@
   },
   "about": {
     "sectionTitle": "Chi sono",
-    "p1": "Molti dei lavori qui sopra sono partiti da un frontend cresciuto troppo: tre applicazioni che risolvevano le stesse cose in modi diversi, un monolite da dividere in sei, una build da sei secondi.",
-    "p2": "Il mio lavoro è rimettere ordine senza fermare chi quel prodotto lo usa. Ho lavorato anche su backend e UX/UI, quindi posso parlarne con chi scrive le API e con chi disegna le schermate.",
+    "p1": "Sviluppo software dal 2017, con una specializzazione nelle architetture frontend e nello sviluppo di applicazioni web con React, Next.js e TypeScript. Ho esperienza nello sviluppo backend e nella progettazione UX/UI, con particolare attenzione a performance, manutenibilità e user experience.",
+    "p2": "Ho coordinato team frontend, guidato migrazioni architetturali e collaborato direttamente con il business.",
     "p3": "Cerco un ruolo in cui contribuire alle scelte tecniche e seguire il prodotto dai requisiti al rilascio."
   },
   "skills": {
