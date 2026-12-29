@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Mona_Sans } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
-import Script from 'next/script';
 import './globals.css';
 
 const SITE_URL = 'https://www.edoardovincenzi.com';
@@ -60,7 +59,6 @@ export default async function RootLayout({
     <html lang={locale} className={mona.variable}>
       <body className="antialiased">
         <NextIntlClientProvider messages={{ ui }}>{children}</NextIntlClientProvider>
-        <Script defer async data-host="edoardovincenzi.com" src="https://liteanalytics.com/lite.js" strategy="lazyOnload" />
       </body>
     </html>
   );

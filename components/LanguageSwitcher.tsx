@@ -8,8 +8,11 @@ const LANGUAGES = [
   { code: "en", label: "EN", name: "English" },
 ] as const;
 
-function setLocaleCookie(code: string) {
-  document.cookie = `locale=${code};path=/;max-age=31536000;samesite=lax`;
+type Language = (typeof LANGUAGES)[number]["code"];
+
+function setLocaleCookie(code: Language) {
+  const secure = window.location.protocol === "https:" ? ";secure" : "";
+  document.cookie = `locale=${code};path=/;max-age=31536000;samesite=lax${secure}`;
 }
 
 export default function LanguageSwitcher() {
@@ -17,7 +20,7 @@ export default function LanguageSwitcher() {
   const locale = useLocale();
   const router = useRouter();
 
-  function switchTo(code: string) {
+  function switchTo(code: Language) {
     if (code === locale) return;
     setLocaleCookie(code);
     router.refresh();

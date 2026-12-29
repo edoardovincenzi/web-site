@@ -21,7 +21,7 @@ export default function HeroSection() {
           >
             {t("cta")}
           </a>
-          <a href={t("cvHref")} target="_blank" className="link py-3">
+          <a href={t("cvHref")} target="_blank" rel="noopener" className="link py-3">
             {t("cv")}
           </a>
         </p>

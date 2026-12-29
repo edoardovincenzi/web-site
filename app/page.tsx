@@ -1,4 +1,6 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+import { headers } from 'next/headers';
+import Script from 'next/script';
 import BackToTop from '@/components/BackToTop';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
@@ -8,8 +10,9 @@ import ExperienceSection from '@/components/ExperienceSection';
 import EducationSection from '@/components/EducationSection';
 import ContactSection, { EMAIL } from '@/components/ContactSection';
 
-export default function Home() {
-  const t = useTranslations();
+export default async function Home() {
+  const t = await getTranslations();
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   const skillNames = t.raw('skills.names') as Record<string, string>;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -33,7 +36,10 @@ export default function Home() {
 
   return (
     <>
-      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <Header />
       <main id='main-content' className='relative'>
         <HeroSection />
@@ -44,6 +50,14 @@ export default function Home() {
         <ContactSection />
         <BackToTop />
       </main>
+      <Script
+        data-host='edoardovincenzi.com'
+        src='https://liteanalytics.com/lite.js'
+        strategy='lazyOnload'
+        nonce={nonce}
+        integrity='sha384-J0Hl066GYmh3s72DvBAmvxGx5TztJaidLPfrZbYIJLvu9nsw/8wZJKyoLHbr/b+N'
+        crossOrigin='anonymous'
+      />
     </>
   );
 }
